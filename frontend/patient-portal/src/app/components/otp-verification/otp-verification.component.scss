@@ -1,0 +1,355 @@
+.otp-dialog {
+  padding: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.95));
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  
+  .dialog-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding: 2rem 2rem 0 2rem;
+    background: linear-gradient(135deg, rgba(103, 126, 234, 0.05), rgba(118, 75, 162, 0.03));
+    border-radius: 20px 20px 0 0;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border-radius: 2px;
+    }
+    
+    h2 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      margin: 0 0 0.8rem 0;
+      color: #2d3748;
+      font-weight: 700;
+      font-size: 1.6rem;
+      
+      mat-icon {
+        color: #667eea;
+        font-size: 1.8rem;
+        filter: drop-shadow(0 2px 4px rgba(102, 126, 234, 0.3));
+      }
+    }
+    
+    .subtitle {
+      margin: 0;
+      color: #4a5568;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+  }
+  
+  .dialog-content {
+    min-width: 400px;
+    padding: 0 2rem 2rem 2rem;
+    
+    .method-selection {
+      margin-bottom: 2rem;
+      
+      h3 {
+        margin: 0 0 1.5rem 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2d3748;
+        text-align: center;
+      }
+      
+      mat-radio-group {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+        
+        .method-option {
+          padding: 1.5rem;
+          border: 2px solid rgba(103, 126, 234, 0.2);
+          border-radius: 16px;
+          transition: all 0.3s ease;
+          background: rgba(255, 255, 255, 0.6);
+          backdrop-filter: blur(10px);
+          cursor: pointer;
+          
+          &:hover {
+            border-color: rgba(103, 126, 234, 0.4);
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
+          }
+          
+          &.mat-mdc-radio-checked {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(103, 126, 234, 0.1), rgba(118, 75, 162, 0.05));
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+          }
+          
+          .method-info {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-left: 0.5rem;
+            
+            mat-icon {
+              color: #667eea;
+              font-size: 1.8rem;
+              filter: drop-shadow(0 2px 4px rgba(102, 126, 234, 0.2));
+            }
+            
+            div {
+              flex: 1;
+              
+              strong {
+                display: block;
+                margin-bottom: 0.4rem;
+                color: #2d3748;
+                font-size: 1rem;
+                font-weight: 600;
+              }
+              
+              p {
+                margin: 0;
+                font-size: 0.9rem;
+                color: #4a5568;
+                line-height: 1.4;
+              }
+            }
+          }
+        }
+      }
+    }
+    
+    .email-section {
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, rgba(103, 126, 234, 0.05), rgba(118, 75, 162, 0.03));
+      border-radius: 16px;
+      border: 1px solid rgba(103, 126, 234, 0.1);
+      
+      .full-width {
+        width: 100%;
+        margin-bottom: 1.2rem;
+        
+        input {
+          font-size: 1rem;
+          color: #2d3748;
+        }
+      }
+      
+      .send-email-btn {
+        width: 100%;
+        height: 48px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 12px;
+        font-weight: 600;
+        text-transform: none;
+        letter-spacing: 0.5px;
+        box-shadow: 0 6px 15px rgba(102, 126, 234, 0.3);
+        
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .spinner {
+          margin-right: 8px;
+        }
+      }
+    }
+    
+    .otp-section {
+      .otp-field {
+        width: 100%;
+        margin-bottom: 1.5rem;
+        
+        input {
+          text-align: center;
+          font-size: 1.4rem;
+          letter-spacing: 0.8rem;
+          font-weight: 600;
+          color: #2d3748;
+          background: rgba(255, 255, 255, 0.8);
+          border-radius: 12px;
+        }
+      }
+      
+      .resend-section {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        
+        .countdown-text {
+          margin: 0 0 1rem 0;
+          font-size: 1rem;
+          color: #4a5568;
+          font-weight: 500;
+        }
+        
+        button {
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+          margin: 0 auto;
+          padding: 0.8rem 1.5rem;
+          border-radius: 25px;
+          background: rgba(255, 255, 255, 0.8);
+          color: #667eea;
+          font-weight: 500;
+          
+          &:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-1px);
+          }
+        }
+      }
+    }
+  }
+  
+  .dialog-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 2rem;
+    margin-top: 0;
+    border-top: 1px solid rgba(103, 126, 234, 0.1);
+    background: rgba(248, 250, 252, 0.8);
+    border-radius: 0 0 20px 20px;
+    
+    button {
+      min-width: 120px;
+      height: 48px;
+      border-radius: 12px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0.3px;
+      
+      &[color="primary"] {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        box-shadow: 0 6px 15px rgba(102, 126, 234, 0.3);
+        
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .spinner {
+          margin-right: 8px;
+        }
+      }
+      
+      &:not([color="primary"]) {
+        background: rgba(255, 255, 255, 0.8);
+        color: #4a5568;
+        border: 1px solid rgba(103, 126, 234, 0.2);
+        
+        &:hover {
+          background: rgba(255, 255, 255, 1);
+          transform: translateY(-1px);
+        }
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 480px) {
+  .otp-dialog {
+    .dialog-content {
+      min-width: 280px;
+    }
+    
+    .method-selection {
+      .method-option {
+        padding: 0.75rem;
+        
+        .method-info {
+          gap: 0.75rem;
+          
+          mat-icon {
+            font-size: 1.25rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Material theme customizations
+::ng-deep {
+  .mat-mdc-dialog-container {
+    border-radius: 20px !important;
+    box-shadow: 
+      0 25px 50px rgba(0, 0, 0, 0.15),
+      0 10px 20px rgba(0, 0, 0, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+  }
+  
+  .mat-mdc-dialog-content {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  
+  .mat-mdc-radio-button {
+    .mdc-radio {
+      padding: 10px;
+    }
+    
+    .mdc-form-field {
+      align-items: center;
+    }
+    
+    .mdc-radio__native-control:enabled:checked + .mdc-radio__background .mdc-radio__outer-circle {
+      border-color: #667eea;
+    }
+    
+    .mdc-radio__native-control:enabled:checked + .mdc-radio__background .mdc-radio__inner-circle {
+      border-color: #667eea;
+    }
+  }
+  
+  .mat-mdc-form-field-outline {
+    border-radius: 12px !important;
+  }
+  
+  .mat-mdc-outlined .mat-mdc-notch-piece {
+    border-radius: 12px;
+  }
+  
+  .mat-mdc-form-field.mat-focused .mat-mdc-form-field-outline-thick {
+    color: #667eea;
+  }
+  
+  .mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
+    color: #667eea;
+  }
+  
+  .mat-mdc-raised-button {
+    border-radius: 12px !important;
+  }
+  
+  // OTP Dialog specific animations
+  .mat-mdc-dialog-container {
+    animation: dialogSlideIn 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+}
+
+// Animation keyframes for dialog
+@keyframes dialogSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

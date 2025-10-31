@@ -1,0 +1,107 @@
+<div class="dashboard-container">
+  <mat-toolbar color="primary" class="dashboard-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <mat-icon>local_hospital</mat-icon>
+        <span>Patient Portal</span>
+      </div>
+      <div class="user-section">
+        <span *ngIf="patientInfo">Welcome, {{ patientInfo.name }}</span>
+        <button mat-icon-button (click)="onLogout()" title="Logout">
+          <mat-icon>logout</mat-icon>
+        </button>
+      </div>
+    </div>
+  </mat-toolbar>
+
+  <div class="dashboard-content">
+    <div class="welcome-section">
+      <mat-card class="welcome-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>account_circle</mat-icon>
+          <mat-card-title>Welcome to Your Insurance Portal</mat-card-title>
+          <mat-card-subtitle *ngIf="patientInfo">Patient ID: {{ patientInfo.id }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p>You have successfully logged in to your patient insurance portal. From here, you can:</p>
+          <ul>
+            <li>View your insurance coverage details</li>
+            <li>Check claim status and history</li>
+            <li>Update your personal information</li>
+            <li>Download insurance documents</li>
+            <li>Contact support for assistance</li>
+          </ul>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="quick-actions">
+      <h2>Quick Actions</h2>
+      <div class="action-grid">
+        <mat-card class="action-card">
+          <mat-card-content>
+            <mat-icon class="action-icon">description</mat-icon>
+            <h3>View Coverage</h3>
+            <p>Check your current insurance coverage and benefits</p>
+            <button mat-raised-button color="primary">View Details</button>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="action-card">
+          <mat-card-content>
+            <mat-icon class="action-icon">assignment</mat-icon>
+            <h3>Claims Status</h3>
+            <p>Track your insurance claims and their current status</p>
+            <button mat-raised-button color="primary">Check Claims</button>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="action-card">
+          <mat-card-content>
+            <mat-icon class="action-icon">file_download</mat-icon>
+            <h3>Documents</h3>
+            <p>Download insurance cards and policy documents</p>
+            <button mat-raised-button color="primary">Download</button>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="action-card">
+          <mat-card-content>
+            <mat-icon class="action-icon">support_agent</mat-icon>
+            <h3>Support</h3>
+            <p>Get help from our customer support team</p>
+            <button mat-raised-button color="primary">Contact Support</button>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+
+    <div class="patient-info" *ngIf="patientInfo">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Your Information</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="info-grid">
+            <div class="info-item">
+              <strong>Patient ID:</strong>
+              <span>{{ patientInfo.id }}</span>
+            </div>
+            <div class="info-item">
+              <strong>Name:</strong>
+              <span>{{ patientInfo.name }}</span>
+            </div>
+            <div class="info-item">
+              <strong>Mobile:</strong>
+              <span>{{ patientInfo.mobileNumber }}</span>
+            </div>
+            <div class="info-item" *ngIf="patientInfo.email">
+              <strong>Email:</strong>
+              <span>{{ patientInfo.email }}</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

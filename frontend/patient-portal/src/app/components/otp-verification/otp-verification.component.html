@@ -1,0 +1,119 @@
+<div class="otp-dialog">
+  <div class="dialog-header">
+    <h2 mat-dialog-title>
+      <mat-icon>verified_user</mat-icon>
+      OTP Verification
+    </h2>
+    <p class="subtitle">Please verify your identity to continue</p>
+  </div>
+
+  <div mat-dialog-content class="dialog-content">
+    <!-- Method Selection -->
+    <div class="method-selection">
+      <h3>Choose verification method:</h3>
+      <mat-radio-group [(ngModel)]="selectedMethod" (change)="onMethodChange($event.value)">
+        <mat-radio-button value="mobile" class="method-option">
+          <div class="method-info">
+            <mat-icon>phone</mat-icon>
+            <div>
+              <strong>Mobile Number</strong>
+              <p>{{ data.mobileNumber | slice:0:2 }}******{{ data.mobileNumber | slice:-2 }}</p>
+            </div>
+          </div>
+        </mat-radio-button>
+        
+        <mat-radio-button value="email" class="method-option">
+          <div class="method-info">
+            <mat-icon>email</mat-icon>
+            <div>
+              <strong>Email Address</strong>
+              <p>Send OTP to your registered email</p>
+            </div>
+          </div>
+        </mat-radio-button>
+      </mat-radio-group>
+    </div>
+
+    <!-- Email Input (shown when email method is selected) -->
+    <div *ngIf="showEmailInput" class="email-section">
+      <form [formGroup]="emailForm" (ngSubmit)="sendOtpToEmail()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email Address</mat-label>
+          <input matInput formControlName="email" type="email" placeholder="Enter your email">
+          <mat-icon matSuffix>email</mat-icon>
+          <mat-error *ngIf="emailForm.get('email')?.touched && emailForm.get('email')?.errors">
+            {{ getEmailErrorMessage() }}
+          </mat-error>
+        </mat-form-field>
+        
+        <button 
+          mat-raised-button 
+          color="primary" 
+          type="submit" 
+          [disabled]="isLoading || !emailForm.valid"
+          class="send-email-btn">
+          <mat-spinner *ngIf="isLoading" diameter="20" class="spinner"></mat-spinner>
+          <span *ngIf="!isLoading">Send OTP to Email</span>
+          <span *ngIf="isLoading">Sending...</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- OTP Input (shown when method is selected and not showing email input) -->
+    <div *ngIf="!showEmailInput" class="otp-section">
+      <form [formGroup]="otpForm" (ngSubmit)="verifyOtp()">
+        <mat-form-field appearance="outline" class="full-width otp-field">
+          <mat-label>Enter 6-digit OTP</mat-label>
+          <input 
+            matInput 
+            formControlName="otp" 
+            placeholder="000000"
+            maxlength="6"
+            type="text"
+            pattern="[0-9]*"
+            autocomplete="one-time-code">
+          <mat-icon matSuffix>lock</mat-icon>
+          <mat-error *ngIf="otpForm.get('otp')?.touched && otpForm.get('otp')?.errors">
+            {{ getOtpErrorMessage() }}
+          </mat-error>
+        </mat-form-field>
+
+        <div class="resend-section">
+          <p *ngIf="!canResend" class="countdown-text">
+            Resend OTP in {{ countdown }} seconds
+          </p>
+          <button 
+            *ngIf="canResend" 
+            mat-button 
+            color="primary" 
+            type="button"
+            (click)="sendOtp()"
+            [disabled]="isLoading">
+            <mat-icon>refresh</mat-icon>
+            Resend OTP
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div mat-dialog-actions class="dialog-actions">
+    <button 
+      mat-button 
+      (click)="onCancel()"
+      [disabled]="isVerifying">
+      Cancel
+    </button>
+    
+    <button 
+      *ngIf="!showEmailInput"
+      mat-raised-button 
+      color="primary"
+      (click)="verifyOtp()"
+      [disabled]="isVerifying || !otpForm.valid">
+      <mat-spinner *ngIf="isVerifying" diameter="20" class="spinner"></mat-spinner>
+      <span *ngIf="!isVerifying">Verify & Login</span>
+      <span *ngIf="isVerifying">Verifying...</span>
+    </button>
+  </div>
+</div>

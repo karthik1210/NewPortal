@@ -1,0 +1,213 @@
+.dashboard-container {
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.dashboard-header {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.2rem;
+      font-weight: 500;
+      
+      mat-icon {
+        font-size: 1.5rem;
+      }
+    }
+    
+    .user-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      
+      span {
+        font-size: 0.9rem;
+      }
+    }
+  }
+}
+
+.dashboard-content {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.welcome-section {
+  margin-bottom: 2rem;
+  
+  .welcome-card {
+    mat-card-header {
+      mat-icon[mat-card-avatar] {
+        background: #667eea;
+        color: white;
+        font-size: 2rem;
+        width: 3rem;
+        height: 3rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+    
+    mat-card-content {
+      p {
+        margin-bottom: 1rem;
+        color: #666;
+        line-height: 1.6;
+      }
+      
+      ul {
+        margin: 0;
+        padding-left: 1.5rem;
+        
+        li {
+          margin-bottom: 0.5rem;
+          color: #555;
+        }
+      }
+    }
+  }
+}
+
+.quick-actions {
+  margin-bottom: 2rem;
+  
+  h2 {
+    margin: 0 0 1.5rem 0;
+    color: #333;
+    font-weight: 500;
+  }
+  
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    
+    .action-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+      
+      mat-card-content {
+        text-align: center;
+        padding: 2rem 1.5rem;
+        
+        .action-icon {
+          font-size: 3rem;
+          width: 3rem;
+          height: 3rem;
+          color: #667eea;
+          margin-bottom: 1rem;
+        }
+        
+        h3 {
+          margin: 0 0 0.5rem 0;
+          color: #333;
+          font-weight: 500;
+        }
+        
+        p {
+          margin: 0 0 1.5rem 0;
+          color: #666;
+          font-size: 0.9rem;
+          line-height: 1.4;
+        }
+        
+        button {
+          width: 100%;
+        }
+      }
+    }
+  }
+}
+
+.patient-info {
+  mat-card-content {
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      
+      .info-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem;
+        background: #f8f9fa;
+        border-radius: 8px;
+        
+        strong {
+          color: #333;
+          font-weight: 500;
+        }
+        
+        span {
+          color: #666;
+        }
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .dashboard-content {
+    padding: 1rem;
+  }
+  
+  .header-content {
+    .user-section {
+      span {
+        display: none;
+      }
+    }
+  }
+  
+  .action-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .info-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-card {
+    mat-card-content {
+      padding: 1rem;
+    }
+  }
+  
+  .action-card {
+    mat-card-content {
+      padding: 1.5rem 1rem;
+    }
+  }
+}
+
+// Material theme customizations
+::ng-deep {
+  .mat-mdc-card {
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .mat-mdc-raised-button {
+    border-radius: 8px;
+  }
+}

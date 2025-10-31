@@ -1,0 +1,5 @@
+Remove Angular cache files and add proper gitignore
+
+- Removed large Angular cache files that exceeded GitHub limits
+- Added comprehensive .gitignore to prevent future cache commits
+- Clean repository ready for GitHub hosting

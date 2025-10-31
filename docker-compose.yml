@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: insurance_portal_db
+    environment:
+      POSTGRES_DB: insurance_portal
+      POSTGRES_USER: insurance_user
+      POSTGRES_PASSWORD: insurance_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d
+    networks:
+      - insurance_network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: insurance_portal_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - insurance_network
+
+  # Authentication Service
+  auth-service:
+    build:
+      context: ./backend/auth-service
+      dockerfile: Dockerfile
+    container_name: insurance_auth_service
+    environment:
+      DATABASE_URL: postgres://insurance_user:insurance_pass@postgres:5432/insurance_portal?sslmode=disable
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: your-super-secret-jwt-key-change-in-production
+      JWT_EXPIRATION_HOURS: 24
+      OTP_EXPIRATION_MINUTES: 10
+      ENVIRONMENT: development
+      PORT: 8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - insurance_network
+    restart: unless-stopped
+
+  # Frontend (Angular)
+  frontend:
+    build:
+      context: ./frontend/patient-portal
+      dockerfile: Dockerfile
+    container_name: insurance_frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - auth-service
+    networks:
+      - insurance_network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  insurance_network:
+    driver: bridge

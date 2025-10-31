@@ -1,0 +1,8 @@
+Complete Insurance Portal Hospital System
+
+- Professional dashboard with Cashless and Reimbursement options
+- Enhanced login UI with advanced graphical elements
+- Responsive design with glass morphism effects
+- Logout functionality and resend OTP endpoint
+- Comprehensive documentation and summaries
+- Fixed navigation and improved UX

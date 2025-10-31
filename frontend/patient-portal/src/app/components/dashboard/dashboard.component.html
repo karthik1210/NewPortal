@@ -1,0 +1,274 @@
+<div class="dashboard-container">
+  <!-- Header Section -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="logo-container">
+          <svg class="logo-icon" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="22" fill="#667eea" stroke="#4c63d2" stroke-width="2"/>
+            <path d="M24 8C15.163 8 8 15.163 8 24s7.163 16 16 16 16-7.163 16-16S32.837 8 24 8zm8 18h-6v6c0 1.1-.9 2-2 2s-2-.9-2-2v-6h-6c-1.1 0-2-.9-2-2s.9-2 2-2h6v-6c0-1.1.9-2 2-2s2 .9 2 2v6h6c1.1 0 2 .9 2 2s-.9 2-2 2z" fill="white"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>Insurance Portal</h1>
+          <span>Hospital</span>
+        </div>
+      </div>
+      
+      <div class="user-section">
+        <div class="user-info">
+          <div class="user-avatar">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+              <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="user-details">
+            <span class="user-name">{{patientInfo?.name || 'Patient'}}</span>
+            <span class="user-id">ID: {{patientInfo?.id || 'N/A'}}</span>
+          </div>
+        </div>
+        <button mat-icon-button class="logout-btn" (click)="logout()" matTooltip="Logout">
+          <mat-icon>logout</mat-icon>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Welcome Section -->
+  <section class="welcome-section">
+    <div class="welcome-content">
+      <div class="welcome-text">
+        <h2 class="welcome-title">
+          <span class="greeting">Welcome back,</span>
+          <span class="patient-name">{{patientInfo?.name || 'Valued Patient'}}</span>
+        </h2>
+        <p class="welcome-subtitle">
+          Your health insurance portal is ready to assist you with cashless treatments and reimbursement claims.
+        </p>
+      </div>
+      <div class="welcome-stats">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <mat-icon>verified_user</mat-icon>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">Active</span>
+            <span class="stat-label">Policy Status</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <mat-icon>account_balance</mat-icon>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">₹5,00,000</span>
+            <span class="stat-label">Coverage Limit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Services Section -->
+  <section class="services-section">
+    <div class="section-header">
+      <h3>Insurance Services</h3>
+      <p>Choose the service that best fits your current medical needs</p>
+    </div>
+
+    <div class="services-grid">
+      <!-- Cashless Service -->
+      <div class="service-card cashless-card" (click)="navigateToCashless()">
+        <div class="card-header">
+          <div class="service-icon cashless-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10S2 17.523 2 12z" stroke="currentColor" stroke-width="2"/>
+              <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="8" fill="currentColor" opacity="0.1"/>
+            </svg>
+          </div>
+          <div class="service-badge">Instant</div>
+        </div>
+        <div class="card-content">
+          <h4>Cashless Treatment</h4>
+          <p>Get immediate medical treatment without upfront payment. Pre-authorization handled seamlessly.</p>
+          <ul class="feature-list">
+            <li>No advance payment required</li>
+            <li>Direct hospital billing</li>
+            <li>Instant pre-authorization</li>
+            <li>Network hospital access</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="action-text">Start Cashless Process</span>
+          <mat-icon>arrow_forward</mat-icon>
+        </div>
+      </div>
+
+      <!-- Reimbursement Service -->
+      <div class="service-card reimbursement-card" (click)="navigateToReimbursement()">
+        <div class="card-header">
+          <div class="service-icon reimbursement-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z" stroke="currentColor" stroke-width="2"/>
+              <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z" fill="currentColor" opacity="0.1"/>
+            </svg>
+          </div>
+          <div class="service-badge">Secure</div>
+        </div>
+        <div class="card-content">
+          <h4>Reimbursement Claims</h4>
+          <p>Submit your medical bills and get reimbursed quickly. Track your claim status in real-time.</p>
+          <ul class="feature-list">
+            <li>Easy document upload</li>
+            <li>Fast claim processing</li>
+            <li>Real-time status tracking</li>
+            <li>Direct bank transfer</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="action-text">Submit Claim</span>
+          <mat-icon>arrow_forward</mat-icon>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Actions Section -->
+  <section class="quick-actions-section">
+    <div class="section-header">
+      <h3>Quick Actions</h3>
+      <p>Frequently used services for your convenience</p>
+    </div>
+
+    <div class="quick-actions-grid">
+      <div class="quick-action-card" (click)="viewPolicyDetails()">
+        <div class="action-icon">
+          <mat-icon>description</mat-icon>
+        </div>
+        <div class="action-content">
+          <h5>Policy Details</h5>
+          <p>View coverage & benefits</p>
+        </div>
+      </div>
+
+      <div class="quick-action-card" (click)="viewClaimHistory()">
+        <div class="action-icon">
+          <mat-icon>history</mat-icon>
+        </div>
+        <div class="action-content">
+          <h5>Claim History</h5>
+          <p>Track past claims</p>
+        </div>
+      </div>
+
+      <div class="quick-action-card" (click)="findNetworkHospitals()">
+        <div class="action-icon">
+          <mat-icon>local_hospital</mat-icon>
+        </div>
+        <div class="action-content">
+          <h5>Network Hospitals</h5>
+          <p>Find nearby hospitals</p>
+        </div>
+      </div>
+
+      <div class="quick-action-card" (click)="downloadPolicyCard()">
+        <div class="action-icon">
+          <mat-icon>credit_card</mat-icon>
+        </div>
+        <div class="action-content">
+          <h5>E-Card Download</h5>
+          <p>Digital insurance card</p>
+        </div>
+      </div>
+
+      <div class="quick-action-card" (click)="contactSupport()">
+        <div class="action-icon">
+          <mat-icon>support_agent</mat-icon>
+        </div>
+        <div class="action-content">
+          <h5>Customer Support</h5>
+          <p>24/7 assistance</p>
+        </div>
+      </div>
+
+      <div class="quick-action-card" (click)="viewBenefits()">
+        <div class="action-icon">
+          <mat-icon>stars</mat-icon>
+        </div>
+        <div class="action-content">
+          <h5>Benefits Guide</h5>
+          <p>Explore your benefits</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Activity Section -->
+  <section class="recent-activity-section">
+    <div class="section-header">
+      <h3>Recent Activity</h3>
+      <p>Your latest insurance interactions</p>
+    </div>
+
+    <div class="activity-list">
+      <div class="activity-item">
+        <div class="activity-icon success">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+        <div class="activity-content">
+          <h5>Policy Renewed Successfully</h5>
+          <p>Your health insurance policy has been renewed for another year</p>
+          <span class="activity-time">2 days ago</span>
+        </div>
+      </div>
+
+      <div class="activity-item">
+        <div class="activity-icon pending">
+          <mat-icon>schedule</mat-icon>
+        </div>
+        <div class="activity-content">
+          <h5>Claim Under Review</h5>
+          <p>Reimbursement claim #CLM2024001 is being processed</p>
+          <span class="activity-time">5 days ago</span>
+        </div>
+      </div>
+
+      <div class="activity-item">
+        <div class="activity-icon info">
+          <mat-icon>info</mat-icon>
+        </div>
+        <div class="activity-content">
+          <h5>Pre-authorization Approved</h5>
+          <p>Cashless treatment approved for City Hospital</p>
+          <span class="activity-time">1 week ago</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Emergency Contact Section -->
+  <section class="emergency-section">
+    <div class="emergency-card">
+      <div class="emergency-icon">
+        <mat-icon>emergency</mat-icon>
+      </div>
+      <div class="emergency-content">
+        <h4>Emergency Assistance</h4>
+        <p>24/7 emergency support for immediate medical needs</p>
+        <div class="emergency-contacts">
+          <a href="tel:1800-123-4567" class="emergency-btn">
+            <mat-icon>phone</mat-icon>
+            <span>Call Now: 1800-123-4567</span>
+          </a>
+          <button mat-stroked-button class="emergency-btn" (click)="openEmergencyChat()">
+            <mat-icon>chat</mat-icon>
+            <span>Emergency Chat</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
